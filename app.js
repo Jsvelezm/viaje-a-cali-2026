@@ -32,7 +32,7 @@ const activities = {
   gato: { name: 'Gato del Río', desc: 'Esculturas y paseo breve junto al río Cali; termina con almuerzo cerca del centro.', cat: 'cultura', loc: 'Gato del Río Cali', paid: 'Gratis' },
   community: { name: 'Comunidad de parkour (opcional)', desc: 'Contacta a Sifakas antes del viaje; solo haz un encuentro breve si pueden antes del concierto. Si convocan a las 15:00, descártalo para llegar a tiempo al estadio.', cat: 'deporte', loc: 'Cali Colombia', status: 'Por coordinar' },
   super: { name: 'Súper Concierto', desc: 'Salsa, vallenato, pop y música popular. Puertas 16:00; inicio 17:00 oficial. Hora de finalización no publicada.', cat: 'feria', loc: 'Estadio Olímpico Pascual Guerrero Cali', status: 'Inicio confirmado', paid: 'Paga' },
-  wild: { name: 'Wild House · parkour indoor', desc: 'Entrenamiento técnico en gimnasio con orientación local; confirma clase suelta u open gym y horario navideño.', cat: 'deporte', loc: 'Wild House Centro Deportivo Especializado Dg 23 17 A 34 Cali', status: 'Por reservar', paid: 'Tarifa por confirmar' },
+  wild: { name: 'Wild House · parkour indoor', desc: 'Visita obligatoria: entrenamiento técnico en gimnasio con orientación local; confirma clase suelta u open gym y horario navideño.', cat: 'deporte', loc: 'Wild House Centro Deportivo Especializado Dg 23 17 A 34 Cali', status: 'Obligatoria · por reservar', paid: 'Tarifa por confirmar' },
   carnival: { name: 'Carnaval de Cali Viejo', desc: 'Comparsas, vestuarios, danza, teatro y memoria caleña. Calle 25; consultar recorrido y hora definitiva.', cat: 'feria', loc: 'Calle 25 Carrera 10 Cali', status: 'Fecha oficial · hora pendiente', paid: 'Gratis' },
   aguelulo: { name: 'Aguelulo del Barrio Obrero', desc: 'Fiesta popular, salsa y baile con la comunidad caleña. Priorízalo si el Carnaval deja margen.', cat: 'feria', loc: 'Barrio Obrero Cali', status: 'Fecha oficial · hora pendiente', paid: 'Gratis' },
   salsaMuseum: { name: 'Museo de la Salsa (opcional)', desc: 'Historia, fotos, memoria musical. Visita solo si hay apertura y no coincide con el Carnaval.', cat: 'cultura', loc: 'Museo de la Salsa Barrio Obrero Cali', status: 'Por confirmar' },
@@ -41,7 +41,7 @@ const activities = {
   festival: { name: 'Festival de Orquestas', desc: 'Conciertos y baile en Calle 25. La hora exacta sigue pendiente; vuelve con margen desde Pance.', cat: 'feria', loc: 'Calle 25 Cali', status: 'Fecha oficial · hora pendiente', paid: 'Gratis' },
   christ: { name: 'Cristo Rey', desc: 'Panorámica y recorrido por ecoparque (Tramo 5, monumento). Ingreso público habitual desde las 8:00; acceso gratuito. Verifica medidas de diciembre.', cat: 'naturaleza', loc: 'Monumento a Cristo Rey Cali', status: 'Horario habitual · confirmar', paid: 'Gratis' },
   tertulia: { name: 'Museo La Tertulia', desc: 'Arte moderno y contemporáneo, exposiciones y jardines. Entrada nacional general publicada $20.000 con servicio; miércoles abre habitualmente a las 10:00.', cat: 'cultura', loc: 'Museo La Tertulia Avenida Colombia 5-105 Oeste Cali', status: 'Horario habitual · confirmar', paid: 'Paga' },
-  linterna: { name: 'La Linterna · taller tipográfico', desc: 'Visita obligatoria a la imprenta artesanal de San Antonio. Descubre carteles, grabado en linóleo, tipos móviles y prensas históricas de 1870, 1890 y 1934. Puedes comprar un afiche; talleres y demostraciones sujetos a disponibilidad.', cat: 'cultura', loc: 'La Linterna Carrera 5 #2-70 San Antonio Cali', status: 'Obligatoria · confirmar horario', paid: 'Compras y talleres opcionales' },
+  linterna: { name: 'La Linterna · taller tipográfico', desc: 'Imprenta artesanal en San Antonio. Descubre carteles, grabado en linóleo, tipos móviles y prensas históricas de 1870, 1890 y 1934. Puedes comprar un afiche; talleres y demostraciones sujetos a disponibilidad.', cat: 'cultura', loc: 'La Linterna Carrera 5 #2-70 San Antonio Cali', status: 'Recomendada · confirmar horario', paid: 'Compras y talleres opcionales' },
   san: { name: 'San Antonio', desc: 'Callejear entre casas tradicionales, mirador, cafés y espacios artísticos.', cat: 'cultura', loc: 'Barrio San Antonio Cali', paid: 'Gratis / consumos' },
   melo: { name: 'Melómanos y Coleccionistas', desc: 'Audiciones de vinilos, salsa y cultura musical en la Unidad Deportiva Jaime Aparicio. Fecha confirmada; hora pendiente.', cat: 'feria', loc: 'Unidad Deportiva Jaime Aparicio Cali', status: 'Fecha oficial · hora pendiente', paid: 'Gratis' },
   close: { name: 'Cierre del Festival de Orquestas', desc: 'Última jornada de música en vivo y celebración de la Feria en Calle 25.', cat: 'feria', loc: 'Calle 25 Cali', status: 'Fecha oficial · hora pendiente', paid: 'Gratis' },
@@ -66,59 +66,59 @@ const ds = [
 const plans = [
   {
     id: 'fun', icon: '✦', title: 'Diversión y aventura', short: 'Divertida',
-    desc: 'Entrena, explora y vive las noches de Feria.',
-    pros: 'Combina mucha variedad con buena logística. Menos tiempo para conocer comunidades.',
-    scores: [10, 8, 7, 6],
+    desc: 'Adrenalina, río, conciertos de gran formato y fiesta sin prisas de museo.',
+    pros: 'Maximiza la energía para los conciertos, la aventura en Jamundí y Río Pance, y el descanso antes de las noches largas.',
+    scores: [10, 9, 5, 7],
     days: [
       [['Noche', 'arrive'], ['Según llegada', 'salsa']],
-      [['09:00–11:30', 'garden'], ['12:00–15:00', 'lunch'], ['16:00 · puertas', 'super']],
-      [['10:00–12:00', 'wild'], ['Tarde · por confirmar', 'carnival'], ['Después · por confirmar', 'aguelulo']],
-      [['08:00–10:30', 'jam'], ['12:00–15:00', 'river'], ['Noche · por confirmar', 'festival']],
-      [['08:00–10:00', 'christ'], ['11:00–12:30', 'tertulia'], ['12:30–13:30', 'lunch'], ['13:30–14:30', 'linterna'], ['Desde 15:00 · por confirmar', 'melo'], ['Noche · por confirmar', 'close']],
-      [['09:00–12:00', 'san'], ['13:00–17:00', 'rest'], ['Noche', 'newyear']],
+      [['09:30–11:30', 'alameda'], ['12:00–14:30', 'lunch'], ['16:00 · puertas', 'super']],
+      [['10:30–12:30', 'wild'], ['Tarde · por confirmar', 'carnival'], ['Después · por confirmar', 'aguelulo']],
+      [['08:30–11:00', 'jam'], ['12:00–15:30', 'river'], ['Noche · por confirmar', 'flow']],
+      [['08:30–10:30', 'christ'], ['12:00–14:00', 'lunch'], ['Desde 15:30 · por confirmar', 'melo'], ['Noche · por confirmar', 'close']],
+      [['10:00–12:30', 'bulevar'], ['13:30–17:30', 'rest'], ['Noche', 'newyear']],
       [['Mañana / según salida', 'departure']]
     ]
   },
   {
     id: 'street', icon: '↗', title: 'Callejera y alternativa', short: 'Callejera',
-    desc: 'Conecta con traceurs, comunidades, arte y salsa local.',
-    pros: 'Mi recomendación: aprovecha tu afición por el parkour, la acrobacia y el movimiento artístico. Encuentros locales condicionados a disponibilidad.',
+    desc: 'Traceurs locales, gráfica en San Antonio, vinilos, barrio y salsa de raíz.',
+    pros: 'Mi recomendación: combina tu afición por el parkour y el arte urbano con espacios independientes (Wild House, Sifakas, Muro, La Linterna y Barrio Obrero) sin apuros.',
     scores: [9, 10, 10, 8],
     days: [
       [['Noche', 'arrive'], ['Según llegada', 'barrio']],
-      [['09:00–11:30', 'garden'], ['12:00–13:00', 'lunch'], ['13:30–14:30 · opcional', 'community'], ['16:00 · puertas', 'super']],
-      [['10:00–12:00', 'wild'], ['Solo si hay margen', 'salsaMuseum'], ['Tarde · por confirmar', 'carnival'], ['Después · por confirmar', 'aguelulo']],
-      [['08:00–10:30', 'jam'], ['12:00–15:00', 'river'], ['Noche · por confirmar', 'festival']],
-      [['08:00–10:00', 'christ'], ['11:00–12:30', 'tertulia'], ['12:30–13:30', 'lunch'], ['13:30–14:30', 'linterna'], ['Desde 15:00 · por confirmar', 'melo'], ['Noche · por confirmar', 'close']],
-      [['09:00–11:00', 'alameda'], ['12:00–14:00 · opcional', 'muro'], ['15:00–17:00', 'san'], ['Noche', 'newyear']],
+      [['09:30–11:30', 'alameda'], ['11:45–12:45', 'lunch'], ['13:15–14:30 · opcional', 'community'], ['16:00 · puertas', 'super']],
+      [['10:30–12:30', 'wild'], ['13:30–14:30 · opcional', 'salsaMuseum'], ['Tarde · por confirmar', 'carnival'], ['Después · por confirmar', 'aguelulo']],
+      [['08:30–11:00', 'jam'], ['12:30–14:00', 'lunch'], ['16:00–18:30 · por confirmar', 'melo'], ['Noche · por confirmar', 'festival']],
+      [['10:00–12:00', 'tertulia'], ['12:30–13:45', 'lunch'], ['14:00–15:30', 'linterna'], ['15:30–17:30', 'san'], ['Noche · por confirmar', 'close']],
+      [['09:30–11:30', 'muro'], ['12:00–14:00', 'gato'], ['14:30–17:30', 'rest'], ['Noche', 'newyear']],
       [['Mañana / según salida', 'departure']]
     ]
   },
   {
     id: 'classic', icon: '☀', title: 'Típica y tradicional', short: 'Típica',
-    desc: 'Cultura, patrimonio, gastronomía y un ritmo más equilibrado.',
-    pros: 'Recorrido emblemático y menos actividad extra. Distribuye montaña, museo y río en dos días.',
-    scores: [8, 7, 8, 10],
+    desc: 'Postales icónicas, naturaleza, patrimonio caleño y un ritmo pausado.',
+    pros: 'Recorrido clásico y sin sobrecarga: dedica un día entero al Río Pance, agrupa el circuito de montaña y arte con margen y prioriza la gastronomía tradicional.',
+    scores: [8, 6, 9, 10],
     days: [
       [['Noche', 'arrive'], ['Según llegada', 'dinner']],
       [['09:00–11:30', 'garden'], ['12:00–14:30', 'gato'], ['16:00 · puertas', 'super']],
-      [['09:00–11:00', 'wild'], ['Tarde · por confirmar', 'carnival'], ['Después · por confirmar', 'aguelulo']],
-      [['08:00–10:00', 'christ'], ['11:00–12:30', 'tertulia'], ['12:30–13:30', 'lunch'], ['13:30–14:30', 'linterna'], ['14:30–15:30', 'san'], ['Tarde/noche · por confirmar', 'melo']],
-      [['08:00–10:30', 'jam'], ['12:00–15:00', 'river'], ['Noche · por confirmar', 'close']],
-      [['09:00–11:00', 'alameda'], ['12:00–15:00', 'bulevar'], ['Noche', 'newyear']],
+      [['10:00–12:00', 'wild'], ['12:30–14:30', 'lunch'], ['Tarde · por confirmar', 'carnival']],
+      [['08:00–10:00', 'christ'], ['11:00–12:30', 'tertulia'], ['12:45–14:15', 'lunch'], ['14:30–16:30', 'san'], ['Tarde/noche · por confirmar', 'melo']],
+      [['09:30–15:00', 'river'], ['15:30–18:00', 'rest'], ['Noche · por confirmar', 'close']],
+      [['09:00–11:00', 'alameda'], ['11:30–14:30', 'bulevar'], ['15:00–18:00', 'rest'], ['Noche', 'newyear']],
       [['Mañana / según salida', 'departure']]
     ]
   }
 ];
 
 const notes = [
-  'La llegada es nocturna: no compres entradas para el 26 sin conocer tu hora de llegada. El Salsódromo del 25 no coincide con tu viaje.',
-  'El Jardín Botánico abre habitualmente jueves a domingo, por eso se programa hoy. Deja libre el tramo previo a las 16:00.',
-  'El Carnaval y el Aguelulo pueden tener horarios superpuestos: prioriza Carnaval y verifica si puedes pasar después por Barrio Obrero.',
-  'Si el circuito incluye Jamundí y Pance, el trayecto estimado entre ambos es 28 min sin tráfico; conserva margen y consulta lluvia. En la ruta típica, hoy es el circuito Cristo Rey, museo y La Linterna (visita obligatoria).',
-  'Para el cierre, puedes elegir entre Melómanos y Orquestas si coinciden. La Linterna es obligatoria en las rutas divertida y callejera; si el horario de Feria cambia, ajusta Melómanos o el cierre sin eliminar La Linterna. Las franjas culturales y deportivas son propuestas. En la ruta típica, hoy corresponde Jamundí y Pance: regresa con suficiente margen para el cierre.',
-  'El 31 no forma parte de la Feria. Confirma cierres tempranos y reserva la celebración de Año Nuevo.',
-  'Festivo de Año Nuevo: deja la mañana abierta hasta conocer tu hora de regreso.'
+  'La llegada es nocturna: no compres entradas para el 26 sin conocer tu hora de aterrizaje o llegada. El Salsódromo del 25 queda fuera del viaje.',
+  'Domingo de Súper Concierto: llega cerca del estadio antes de las 16:00. La ruta divertida y callejera reservan piernas por la mañana; la tradicional aprovecha el horario dominical del Jardín Botánico (9–15 h).',
+  'Lunes de entreno obligatorio en Wild House a media mañana para recuperarse del concierto. Por la tarde, prioridad al Carnaval de Cali Viejo y, si queda energía en las rutas divertida y callejera, Aguelulo en el Barrio Obrero.',
+  'Martes según tu mood: aventura sur completa (Jamundí + Pance + Flow) en la divertida; Jamundí + vinilos en Melómanos + Orquestas en la callejera; y circuito oeste con 1 h de bajada entre Cristo Rey y La Tertulia en la tradicional.',
+  'Miércoles de contraste: Cristo Rey y cierre de Feria en la divertida; día entero de arte y gráfica en el Oeste (La Tertulia + La Linterna + San Antonio) en la callejera; y pasadía tranquila en el Río Pance sin madrugón en la tradicional.',
+  'El 31 no forma parte de la Feria. Mañana ligera según cada estilo (Bulevar, Muro Parkour o Galería Alameda), descanso por la tarde y reserva previa para Año Nuevo.',
+  'Festivo de Año Nuevo: deja la mañana abierta hasta confirmar tu vuelo o transporte de regreso.'
 ];
 
 const criteria = ['Diversión', 'Parkour y deporte', 'Arte y cultura', 'Tradición caleña'];
@@ -141,10 +141,10 @@ const places = [
   ['01', 'Cristo Rey', 'naturaleza', 'Tramo 5 · monumento', 'Entrada gratuita. Público 8–19 h de lunes a jueves; fines de semana/festivos 8–20 h según boletín 2026. Verifica restricciones de diciembre.', 'Monumento a Cristo Rey Cali', 'https://www.cali.gov.co/boletines/publicaciones/193827/anuncian-apertura-de-cristo-rey-tras-las-inspecciones-realizadas-luego-del-sismo/', 'Alcaldía'],
   ['02', 'Museo La Tertulia', 'cultura', 'Avenida Colombia #5-105 Oeste', '$20.000 general nacional publicado, servicio incluido. Martes 10–18 h; miércoles 10–19 h. Estudiantes $14.000 con carnet vigente.', 'Museo La Tertulia Avenida Colombia 5-105 Oeste Cali', 'https://www.tuboleta.com/es/eventos/museo-la-tertulia', 'Entradas'],
   ['03', 'Jardín Botánico', 'naturaleza', 'Carrera 2 Oeste #21-121', '$23.000 adulto nacional / $44.000 extranjero. Jueves a domingo 9–15 h. Minciencias describe 14 ha, 100 especies de mariposas y 120 tipos de aves.', 'Jardín Botánico de Cali', 'https://www.jardinbotanicodecali.com.co/visita', 'Sitio oficial'],
-  ['04', 'Wild House', 'deporte', 'Diagonal 23 #17 A–34 · comuna 10', 'Horario habitual lun–sáb 8–21 h, dom 9–15 h según ficha comercial. Pregunta por clase suelta / open gym, tarifa, sede y horario festivo.', 'Wild House Centro Deportivo Especializado Dg 23 17 A 34 Cali', 'https://wa.me/573215789108', 'WhatsApp'],
+  ['04', 'Wild House', 'deporte', 'Diagonal 23 #17 A–34 · comuna 10', 'Visita obligatoria. Horario habitual lun–sáb 8–21 h, dom 9–15 h según ficha comercial. Pregunta por clase suelta / open gym, tarifa, sede y horario festivo.', 'Wild House Centro Deportivo Especializado Dg 23 17 A 34 Cali', 'https://wa.me/573215789108', 'WhatsApp'],
   ['05', 'Parkour Jamundí', 'deporte', 'Parque Extremo Xamundí · cerca del SENA', 'Inaugurado oficialmente en agosto de 2025. La Alcaldía proyectó 2.590 m² de zona deportiva en la fase 1 (incluye varias disciplinas, no solo parkour). Horarios no verificados.', 'Parque Extremo Xamundí Jamundí', 'https://jamundi.gov.co/NuestraAlcaldia/SaladePrensa/Paginas/Jamund%C3%AD-le-apuesta-al-deporte-urbano-con-la-apertura-del-Parque-Extremo-Xamund%C3%AD.aspx', 'Alcaldía'],
   ['06', 'Río Pance', 'naturaleza', 'Sur de Cali · ecoparque', 'Paseo junto al río, senderos y baño solo si está permitido y es seguro. Lleva muda, hidratación y consulta condiciones de lluvia y acceso.', 'Ecoparque Río Pance Cali', null, null],
-  ['07', 'La Linterna', 'cultura', 'Carrera 5 #2-70 · San Antonio', 'Visita obligatoria. Taller de carteles artesanales con grabado en linóleo y tipos móviles. Prensas de 1870, 1890 y 1934. Horario habitual lun–sáb 10–18 h; confirmar horario de Feria, demostraciones, talleres y precios.', 'La Linterna Carrera 5 #2-70 San Antonio Cali', 'https://lalinternacali.com/', 'Sitio oficial']
+  ['07', 'La Linterna', 'cultura', 'Carrera 5 #2-70 · San Antonio', 'Taller de carteles artesanales con grabado en linóleo y tipos móviles. Prensas de 1870, 1890 y 1934. Horario habitual lun–sáb 10–18 h; confirmar horario de Feria, demostraciones, talleres y precios.', 'La Linterna Carrera 5 #2-70 San Antonio Cali', 'https://lalinternacali.com/', 'Sitio oficial']
 ];
 
 const budgetDefs = [
@@ -162,21 +162,21 @@ const budgetDefs = [
 const budgetColors = ['#f7bb4e', '#e9794d', '#7fc6a3', '#b2a0db', '#80c6d6', '#c5d28e', '#d5aa82', '#ef93af', '#dce5d9'];
 
 const checks = [
+  'Confirmar y reservar Wild House (visita obligatoria): sede, clase suelta, tarifa y horario del lunes 28.',
   'Comprar boletas del Súper Concierto y verificar disponibilidad.',
-  'Confirmar Wild House: sede, clase suelta, tarifa y horario del lunes 28.',
-  'Confirmar acceso al Parque Extremo Xamundí y prever transporte sur.',
-  'Verificar horario especial y posibles reservas de Cristo Rey.',
-  'Confirmar apertura del Jardín Botánico el domingo 27.',
-  'Consultar horarios de La Tertulia y entradas.',
-  'Comprobar clima y estado del río Pance antes de salir.',
+  'Si eliges Jamundí, confirmar acceso al Parque Extremo Xamundí y prever transporte sur.',
+  'Si subes a Cristo Rey, verificar horario especial y posibles reservas.',
+  'Si vas al Jardín Botánico el domingo 27, confirmar apertura.',
+  'Si visitas La Tertulia, consultar horarios de temporada y entradas.',
+  'Si vas al río Pance, comprobar clima y estado del caudal antes de salir.',
   'Reservar alojamiento y Año Nuevo; definir viaje de regreso.',
-  'Confirmar horario de La Linterna y si es posible ver la impresión artesanal en vivo; reservar taller si interesa.'
+  'Si incluyes La Linterna, confirmar horario de Feria y si hay demostración en vivo; reservar taller si interesa.'
 ];
 
 /* Personal planner catalog and planning rules */
 const CP_DATES = ['2026-12-26', '2026-12-27', '2026-12-28', '2026-12-29', '2026-12-30', '2026-12-31', '2027-01-01'];
 const CP_LABELS = { feria: 'Feria', deporte: 'Deporte', naturaleza: 'Naturaleza', cultura: 'Arte y cultura', gastronomia: 'Gastronomía', descanso: 'Descanso' };
-const CP_REQUIRED = { christ: 'Cristo Rey', tertulia: 'La Tertulia', garden: 'Jardín Botánico', wild: 'Wild House', jam: 'Parkour Jamundí', river: 'Río Pance', linterna: 'La Linterna' };
+const CP_REQUIRED = { wild: 'Wild House' };
 const CP_ADDITIONS = {
   rural: { name: 'Feria Rural y Comunera', desc: 'Música, gastronomía y cultura en barrios y corregimientos. Escoge la sede según el día y confirma la hora.', cat: 'feria', loc: 'Cali Colombia', status: 'Fecha oficial · hora y sede pendientes', paid: 'Gratis' },
   vallenato: { name: 'Living Vallenato', desc: 'Concierto de vallenato en el Diamante de Béisbol el 28 de diciembre.', cat: 'feria', loc: 'Diamante de Béisbol Cali', status: 'Fecha oficial · hora pendiente', paid: 'Paga' },
@@ -618,7 +618,7 @@ function renderAgenda() {
 function renderProfile() {
   const p = plans[selected];
   const s = score(p);
-  $('profile').innerHTML = '<div class="scorebig">' + (s === null ? '—' : s.toFixed(1).replace('.', ',')) + '<span style="font-size:24px">/10</span></div><p class="small">Afinidad según tus pesos actuales</p><div class="scoregrid">' + criteria.map((c, i) => '<div class="bar-row"><span>' + c + '</span><div class="bar"><div class="fill" style="width:' + p.scores[i] * 10 + '%;background:' + colors[i] + '"></div></div><b>' + p.scores[i] + '</b></div>').join('') + '</div><p class="sub">' + p.pros + '</p><div class="note">Todas las rutas cubren los 7 lugares solicitados y 5 tipos de eventos prioritarios de Feria: concierto, Carnaval, Aguelulo, Orquestas y Melómanos. La asistencia real depende de los horarios finales.</div>';
+  $('profile').innerHTML = '<div class="scorebig">' + (s === null ? '—' : s.toFixed(1).replace('.', ',')) + '<span style="font-size:24px">/10</span></div><p class="small">Afinidad según tus pesos actuales</p><div class="scoregrid">' + criteria.map((c, i) => '<div class="bar-row"><span>' + c + '</span><div class="bar"><div class="fill" style="width:' + p.scores[i] * 10 + '%;background:' + colors[i] + '"></div></div><b>' + p.scores[i] + '</b></div>').join('') + '</div><p class="sub">' + p.pros + '</p><div class="note">Todas las rutas incluyen el entreno obligatorio en Wild House y adaptan el resto de lugares y eventos de Feria al estilo de cada opción. La asistencia real depende de los horarios finales.</div>';
 }
 
 function renderPrint() {
@@ -860,7 +860,8 @@ function cpRenderCalendar() {
   }).join('');
 
   $('cp-n').textContent = cpRows.length;
-  $('cp-cover').textContent = Object.keys(CP_REQUIRED).filter((k) => state.covered.has(k)).length + '/7';
+  const requiredKeys = Object.keys(CP_REQUIRED);
+  $('cp-cover').textContent = requiredKeys.filter((k) => state.covered.has(k)).length + '/' + requiredKeys.length;
   const hours = Math.floor(state.minutes / 60);
   const remainder = state.minutes % 60;
   $('cp-hours').textContent = hours + ' h' + (remainder ? ' ' + remainder + ' min' : '');
